@@ -704,9 +704,10 @@
   const useVideo = !!heroVid && !reduceMotion && !saveData;
   let userPaused = false;
   let heroVisible = true;
+  let heroSrcSet = false; /* video kaynağı sayfa yüklenince atanır */
 
   const playHero = () => {
-    if (!useVideo || userPaused || !heroVisible || (film && film.open)) return;
+    if (!useVideo || !heroSrcSet || userPaused || !heroVisible || (film && film.open)) return;
     const p = heroVid.play();
     if (p && p.catch) p.catch(() => { /* otomatik oynatma engellenirse poster kalır */ });
   };
@@ -714,8 +715,15 @@
   if (heroVid) {
     if (useVideo) {
       heroVid.muted = true;
-      heroVid.src = mq('(max-aspect-ratio: 4/5)').matches ? 'assets/video/hero-mobile.mp4' : 'assets/video/hero-desktop.mp4';
       heroVid.addEventListener('playing', () => heroVid.classList.add('is-ready'), { once: true });
+      /* Video ilk yüklemeyle yarışmasın: sayfa tamamen yüklenince iner, o ana kadar poster görünür */
+      const loadHero = () => {
+        heroVid.src = mq('(max-aspect-ratio: 4/5)').matches ? 'assets/video/hero-mobile.mp4' : 'assets/video/hero-desktop.mp4';
+        heroSrcSet = true;
+        playHero();
+      };
+      if (document.readyState === 'complete') loadHero();
+      else window.addEventListener('load', loadHero, { once: true });
       new IntersectionObserver(([en]) => {
         heroVisible = en.isIntersecting;
         if (heroVisible) playHero(); else heroVid.pause();

@@ -286,7 +286,7 @@ section[tabindex="-1"]:focus{outline:none}
 }
 .world{display:flex;flex-direction:column;min-width:0;border-radius:var(--radius);overflow:hidden;background:var(--surface)}
 .world > img{width:100%;height:clamp(240px,30vw,460px);object-fit:cover}
-.world--fitness > img{object-position:50% 26%}
+.world--fitness > img{object-position:50% 40%}
 .world:hover > img{transform:scale(1.035)}
 .world__body{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(22px,2.4vw,34px)}
 .world__body > *{max-width:40ch}
@@ -331,15 +331,16 @@ section[tabindex="-1"]:focus{outline:none}
 .b{position:relative;min-width:0;border-radius:var(--radius);overflow:hidden;background:var(--surface)}
 .b > img{width:100%;height:100%;object-fit:cover}
 .b--a{grid-area:a}.b--b{grid-area:b}.b--c{grid-area:c}.b--d{grid-area:d}.b--e{grid-area:e}.b--f{grid-area:f}.b--g{grid-area:g}
-div.b{display:flex;flex-direction:column;gap:10px;padding:clamp(22px,2.2vw,30px)}
-div.b i{margin-bottom:auto;font-size:26px;color:var(--text)}
-div.b h3{font-size:1.125rem;line-height:1.2;font-weight:600;font-stretch:106%;letter-spacing:-.015em}
-div.b p{font-size:.875rem;line-height:1.5;color:var(--text-2)}
-.b--e{background:var(--surface-2)}
-.b--tint-or{background:radial-gradient(130% 120% at 100% 0%,rgba(255,72,0,.3),rgba(255,72,0,0) 58%),var(--surface)}
-.b--tint-or i{color:var(--or)}
-.b--tint-te{background:radial-gradient(130% 120% at 100% 0%,rgba(134,194,201,.24),rgba(134,194,201,0) 58%),var(--surface)}
-.b--tint-te i{color:var(--te)}
+/* Özellik kutuları: gerçek fotoğraf, üstte kısa açıklama */
+.b--feat::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,11,14,.92) 0%,rgba(10,11,14,.74) 34%,rgba(10,11,14,0) 66%);pointer-events:none}
+.b--feat figcaption{position:absolute;inset:0 0 auto;z-index:1;display:grid;gap:6px;padding:clamp(18px,1.7vw,24px)}
+.b--feat h3{display:flex;align-items:center;gap:8px;font-size:1.0625rem;line-height:1.2;font-weight:600;font-stretch:106%;letter-spacing:-.015em}
+.b--feat h3 i{flex:none;font-size:1.125rem}
+.b--feat p{max-width:34ch;font-size:.8125rem;line-height:1.45;color:rgba(238,240,243,.9)}
+.b--b > img{object-position:62% 78%}
+.b--c > img{object-position:10% 50%}
+.b--e > img{object-position:64% 60%}
+.b--g > img{object-position:35% 70%}
 
 /* Paketler */
 .packages .lead{margin-top:20px}
@@ -350,7 +351,7 @@ div.b p{font-size:.875rem;line-height:1.5;color:var(--text-2)}
 .lens--pk{border-radius:var(--radius-sm)}
 .pk__panel{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,3vw,48px);min-height:560px;padding:clamp(12px,1.2vw,16px);border-radius:var(--radius);background:var(--surface)}
 .pk__media{position:relative;min-height:460px;border-radius:calc(var(--radius) - 6px);overflow:hidden;background:#101318}
-.pk__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pk__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .pk__detail{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0;padding:clamp(16px,2vw,32px) clamp(8px,1.6vw,28px) clamp(16px,2vw,28px) 0}
 .pk__title{font-size:clamp(1.75rem,1.25rem + 1.5vw,2.5rem);line-height:1;font-weight:640;font-stretch:114%;letter-spacing:-.035em}
 .pk__desc{max-width:48ch;color:var(--text-2)}
@@ -574,7 +575,7 @@ div.b p{font-size:.875rem;line-height:1.5;color:var(--text-2)}
   .worlds__grid{grid-template-columns:minmax(0,1fr)}
   .faq__intro{position:static}
   .blog__side{grid-template-rows:none}
-  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:clamp(240px,62vw,380px) minmax(200px,auto) clamp(190px,48vw,320px) minmax(200px,auto) clamp(190px,48vw,320px);grid-template-areas:"a a" "b c" "d d" "e g" "f f"}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:clamp(240px,62vw,380px) clamp(190px,48vw,320px) clamp(160px,42vw,300px) clamp(190px,48vw,320px) clamp(190px,48vw,320px) clamp(190px,48vw,320px);grid-template-areas:"a a" "b b" "c d" "e e" "f f" "g g"}
   .footer__cols{grid-template-columns:1fr 1fr}
   .footer__cols > :first-child{grid-column:1/-1}
 }
@@ -593,9 +594,7 @@ div.b p{font-size:.875rem;line-height:1.5;color:var(--text-2)}
   .fact dd{font-size:1.75rem;font-stretch:104%}
   .tag{font-size:.625rem;letter-spacing:.02em}
   .world__title{font-size:1.875rem}
-  div.b{padding:20px}
-  div.b h3{font-size:1rem}
-  div.b p{font-size:.875rem}
+  .b--feat figcaption{padding:16px 18px}
   .qa__a{padding-right:0}
   .team__group ul{grid-template-columns:minmax(0,1fr)}
   .post--row > a{padding:24px}
@@ -625,6 +624,7 @@ div.b p{font-size:.875rem;line-height:1.5;color:var(--text-2)}
 }
 @media (prefers-contrast:more){
   :root{--text-2:#C8CDD5;--text-3:#AEB4BE;--line:rgba(255,255,255,.24);--line-2:rgba(255,255,255,.42)}
+  .b--feat::after{background:linear-gradient(to bottom,rgba(10,11,14,.96) 0%,rgba(10,11,14,.88) 44%,rgba(10,11,14,0) 78%)}
   .glass{background-color:#0E1014;background-image:none;border-color:rgba(255,255,255,.55);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
