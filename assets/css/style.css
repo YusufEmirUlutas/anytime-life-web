@@ -333,6 +333,8 @@ section[tabindex="-1"]:focus{outline:none}
 .hero__ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .hero__pause{position:absolute;z-index:2;right:var(--gutter);bottom:calc(var(--copy-pad) + 3px)}
 @media (max-aspect-ratio:4/5){.hero__media{background-image:url("../img/hero-poster-m.webp")}}
+/* masaüstü videosunun üst kenarında yarım kalmış bir logo şeridi var (karenin ilk ~18px'i): medya katmanı poster ile birlikte hafifçe büyütülüp şerit dışarıda bırakılır. Telefon videosunda şerit yok; koşul main.js'teki video seçimiyle aynı. */
+@media not all and (max-aspect-ratio:4/5){.hero__media{transform:scale(1.06)}}
 
 .status{display:inline-flex;align-items:center;gap:9px;font-size:.875rem;font-weight:500;color:var(--text)}
 .status__dot{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--text-3)}
