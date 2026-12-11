@@ -8,6 +8,7 @@
 <meta name="description" content="Bahçeşehir'e komşu Esenkent'te iki katlı, 1000 m² spor ve sağlıklı yaşam merkezi. Fitness, reformer pilates, yoga, hamak yogası, kick boks, fizyoterapi, skolyoz tedavisi ve diyetisyen.">
 <meta name="theme-color" content="#0A0B0E">
 <meta name="color-scheme" content="dark">
+<script>(function(d){d.classList.add('js');try{if(localStorage.getItem('al-theme')==='light'){d.dataset.theme='light';document.querySelector('meta[name="theme-color"]').content='#F2F3F5';document.querySelector('meta[name="color-scheme"]').content='light'}}catch(e){}setTimeout(function(){if(!window.__AL)d.classList.add('no-reveal')},2500)})(document.documentElement)</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Anytime Life | Spor Salonu ve Sağlıklı Yaşam Merkezi">
@@ -18,12 +19,11 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/phosphor.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=10">
+<link rel="preload" href="assets/fonts/phosphor.woff2?v=11" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=11">
 <link rel="preload" as="image" href="assets/img/hero-poster.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/hero-poster-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
-<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__AL)document.documentElement.classList.add('no-reveal')},2500)</script>
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HealthClub","name":"Anytime Life","alternateName":"Anytimelife Spor Salonu ve Sağlıklı Yaşam Merkezi","url":"https://anytimelife.com.tr/","telephone":"+90 212 580 37 29","email":"info@anytimelife.com.tr","address":{"@type":"PostalAddress","streetAddress":"Aşık Veysel Mah. Reşneli Niyazi Sk. Elitpark Sitesi No: 2/2A","addressLocality":"Esenyurt","addressRegion":"İstanbul","addressCountry":"TR"},"areaServed":["Esenkent","Bahçeşehir"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"21:00"}],"sameAs":["https://www.instagram.com/anytimelife_official/"]}
 </script>
@@ -51,6 +51,7 @@
       <a href="#iletisim" data-nav="iletisim">İletişim</a>
     </nav>
     <div class="dnav__actions">
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Aydınlık temaya geç"><i class="ph ph-sun" aria-hidden="true"></i><i class="ph ph-moon" aria-hidden="true"></i></button>
       <a class="icon-btn dnav__phone" href="tel:+902125803729" aria-label="Bizi ara: (0212) 580 37 29"><i class="ph ph-phone" aria-hidden="true"></i></a>
       <a class="btn btn--primary btn--sm" href="https://portal.anytimelife.com.tr/" target="_blank" rel="noopener">Üye Ol</a>
     </div>
@@ -63,7 +64,10 @@
     <a class="mhead__logo" href="#top" aria-label="Anytime Life, sayfanın başına dön">
       <svg class="logo" viewBox="0 0 5632 656" aria-hidden="true"><use href="#lg-word" width="5632" height="656"/></svg>
     </a>
-    <a class="btn btn--primary btn--xs" href="https://portal.anytimelife.com.tr/" target="_blank" rel="noopener">Üye Ol</a>
+    <div class="mhead__acts">
+      <button class="icon-btn icon-btn--sm glass theme-btn" type="button" data-theme-toggle aria-label="Aydınlık temaya geç"><i class="ph ph-sun" aria-hidden="true"></i><i class="ph ph-moon" aria-hidden="true"></i></button>
+      <a class="btn btn--primary btn--xs" href="https://portal.anytimelife.com.tr/" target="_blank" rel="noopener">Üye Ol</a>
+    </div>
   </div>
   <div class="mhead__bar">
     <nav class="mtabs glass" aria-label="Bölümler">
@@ -84,7 +88,10 @@
 <dialog class="sheet" id="menu" aria-label="Menü">
   <div class="sheet__top">
     <svg class="logo" viewBox="0 0 5632 656" aria-hidden="true"><use href="#lg-word" width="5632" height="656"/></svg>
-    <button class="icon-btn glass" type="button" id="menuClose" aria-label="Menüyü kapat"><i class="ph ph-x" aria-hidden="true"></i></button>
+    <div class="sheet__acts">
+      <button class="icon-btn glass theme-btn" type="button" data-theme-toggle aria-label="Aydınlık temaya geç"><i class="ph ph-sun" aria-hidden="true"></i><i class="ph ph-moon" aria-hidden="true"></i></button>
+      <button class="icon-btn glass" type="button" id="menuClose" aria-label="Menüyü kapat" autofocus><i class="ph ph-x" aria-hidden="true"></i></button>
+    </div>
   </div>
   <nav class="sheet__nav" aria-label="Mobil menü">
     <a href="#biz-kimiz" style="--i:0">Biz Kimiz</a>
@@ -696,6 +703,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/main.js?v=9" defer></script>
+<script src="assets/js/main.js?v=10" defer></script>
 </body>
 </html>

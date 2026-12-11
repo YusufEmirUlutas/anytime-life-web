@@ -652,6 +652,54 @@
     show(btns.find(b => b.getAttribute('aria-selected') === 'true') || btns[0], false);
   }
 
+  /* ---------- Tema: koyu (varsayılan) ve aydınlık ----------
+     Seçim localStorage'da (al-theme) saklanır ve ilk boyamadan önce <head> içindeki betikle uygulanır.
+     Değişimde yeni tema basılan düğmeden büyüyen bir daireyle açılır (görünüm geçişi); hareket azaltılmışsa
+     kısa bir solma, görünüm geçişi olmayan tarayıcıda doğrudan değişim olur. */
+  const themeBtns = $$('[data-theme-toggle]');
+  const THEME_BG = { dark: '#0A0B0E', light: '#F2F3F5' };
+  const metaTheme = $('meta[name="theme-color"]');
+  const metaScheme = $('meta[name="color-scheme"]');
+  const themeNow = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
+
+  function syncTheme() {
+    const t = themeNow();
+    const label = t === 'light' ? 'Koyu temaya geç' : 'Aydınlık temaya geç';
+    themeBtns.forEach(b => b.setAttribute('aria-label', label));
+    if (metaTheme) metaTheme.setAttribute('content', THEME_BG[t]);
+    if (metaScheme) metaScheme.setAttribute('content', t);
+  }
+  function setTheme(t, save) {
+    /* renk geçişleri kapalıyken uygula: her öğe aynı anda yeni renge geçer */
+    root.classList.add('theme-switching');
+    root.dataset.theme = t;
+    if (save) { try { localStorage.setItem('al-theme', t); } catch (e) { /* depolama kapalı: seçim bu sayfada geçerli */ } }
+    syncTheme();
+    void getComputedStyle(root).color;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
+  }
+  function toggleTheme(e) {
+    const next = themeNow() === 'light' ? 'dark' : 'light';
+    if (!doc.startViewTransition) { setTheme(next, true); return; }
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = doc.startViewTransition(() => setTheme(next, true));
+    vt.ready.then(() => {
+      root.animate(
+        reduceMotion ? { opacity: [0, 1] } : { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: reduceMotion ? 220 : 650, easing: reduceMotion ? 'ease' : EASE, pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {});
+  }
+  themeBtns.forEach(b => b.addEventListener('click', toggleTheme));
+  syncTheme();
+  /* başka bir sekmede değişirse bu sekme de uyar */
+  window.addEventListener('storage', e => {
+    if (e.key === 'al-theme' && e.newValue) setTheme(e.newValue === 'light' ? 'light' : 'dark', false);
+  });
+
   /* ---------- Mobil menü (native dialog) ---------- */
   const menu = $('#menu');
   const menuOpen = $('#menuOpen');

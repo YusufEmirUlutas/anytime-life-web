@@ -4,7 +4,7 @@
    Yeni ikon ya da Latin-1 disi karakter eklenirse dosyalar yeniden uretilmeli. */
 @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:100% 125%;font-display:swap;src:url(../fonts/archivo-latin.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+131,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212}
 @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:100% 125%;font-display:swap;src:url(../fonts/archivo-latin-ext.woff2) format("woff2");unicode-range:U+11E-11F,U+130,U+15E-15F,U+20BA}
-@font-face{font-family:"Phosphor";font-style:normal;font-weight:normal;font-display:block;src:url(../fonts/phosphor.woff2) format("woff2")}
+@font-face{font-family:"Phosphor";font-style:normal;font-weight:normal;font-display:block;src:url(../fonts/phosphor.woff2?v=11) format("woff2")}
 .ph{font-family:"Phosphor" !important;speak:never;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;letter-spacing:0;-webkit-font-feature-settings:"liga";-moz-font-feature-settings:"liga=1";-moz-font-feature-settings:"liga";-ms-font-feature-settings:"liga" 1;font-feature-settings:"liga";-webkit-font-variant-ligatures:discretionary-ligatures;font-variant-ligatures:discretionary-ligatures;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
 .ph.ph-arrow-left:before{content:"\e058"}
 .ph.ph-arrow-right:before{content:"\e06c"}
@@ -18,6 +18,7 @@
 .ph.ph-list:before{content:"\e2f0"}
 .ph.ph-lock-key:before{content:"\e2fe"}
 .ph.ph-map-pin:before{content:"\e316"}
+.ph.ph-moon:before{content:"\e330"}
 .ph.ph-navigation-arrow:before{content:"\eade"}
 .ph.ph-pause:before{content:"\e39e"}
 .ph.ph-phone:before{content:"\e3b8"}
@@ -25,6 +26,7 @@
 .ph.ph-plus:before{content:"\e3d4"}
 .ph.ph-quotes:before{content:"\e660"}
 .ph.ph-scan:before{content:"\ebb6"}
+.ph.ph-sun:before{content:"\e472"}
 .ph.ph-wind:before{content:"\e5d2"}
 .ph.ph-x:before{content:"\e4f6"}
 .ph.ph-x-circle:before{content:"\e4f8"}
